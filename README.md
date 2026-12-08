@@ -29,6 +29,15 @@ manifest file from this repository to decide whether to offer the user an update
 4. Write the message to show in the update prompt in `releaseNotes`.
 5. Commit the changes to `main`. The apps pick up the new manifest from the `main` branch.
 
+## Adding a manifest
+
+1. Create the JSON file at the root of this repository, named after the app in lowercase kebab-case
+   (for example `business-app-<name>.json`), and add it to the [Files](#files) table.
+2. Include all four fields from [Fields](#fields) — `version`, `apkUrl`, `forceUpdate` and
+   `releaseNotes` — copying an existing manifest as a starting point.
+3. The repository has no validation script, so check that the file is valid JSON before committing,
+   for example with `python3 -m json.tool business-app-<name>.json`.
+
 ## Example
 
 Current contents of `business-app-admin.json`:
