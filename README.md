@@ -38,6 +38,18 @@ manifest file from this repository to decide whether to offer the user an update
 3. The repository has no validation script, so check that the file is valid JSON before committing,
    for example with `python3 -m json.tool business-app-<name>.json`.
 
+A minimal `business-app-<name>.json` for a first release looks like this (replace `<name>` with the
+app name):
+
+```json
+{
+    "version": "1.0.0",
+    "apkUrl": "https://raw.githubusercontent.com/My-Only-Order/version/refs/heads/main/business-app-<name>.apk",
+    "forceUpdate": false,
+    "releaseNotes": "Would you like to download it now ?"
+}
+```
+
 ## Example
 
 Current contents of `business-app-admin.json`:
